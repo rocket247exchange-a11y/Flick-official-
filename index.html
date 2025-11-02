@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>FLICK® – The African Storyverse</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ---------- INTRO ---------- */
+    #intro {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #111 0%, #000 70%);
+      z-index: 10;
+      transition: opacity 1.5s ease;
+    }
+
+    .neon {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10vw;
+      color: #FFD700;
+      text-shadow:
+        0 0 5px #FFD700,
+        0 0 10px #FFD700,
+        0 0 20px #FFBF00,
+        0 0 40px #FFBF00,
+        0 0 80px #FFBF00;
+      animation: flicker 3s infinite;
+    }
+
+    @keyframes flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 5px #FFD700, 0 0 10px #FFD700, 0 0 20px #FFBF00, 0 0 40px #FFBF00, 0 0 80px #FFBF00;
+      }
+
+      19%, 24%, 55% {
+        opacity: .2;
+        text-shadow: none;
+      }
+    }
+
+    #enterBtn {
+      margin-top: 40px;
+      padding: 16px 40px;
+      background: linear-gradient(90deg, #FFD700, #FFBF00);
+      border: none;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #000;
+      cursor: pointer;
+      box-shadow: 0 0 20px #FFBF00;
+      transition: .3s;
+    }
+
+    #enterBtn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px #FFD700;
+    }
+
+    /* ---------- MAIN ---------- */
+    main {
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      padding-bottom: 60px;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at center, #111 0%, #000 80%);
+      text-align: center;
+      padding: 120px 20px 80px;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      color: #FFD700;
+      text-shadow: 0 0 15px #FFD700, 0 0 30px #FFBF00;
+      animation: flicker 3s infinite;
+    }
+
+    .hero p {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #ddd;
+    }
+
+    /* Intro write-up */
+    .intro {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 20px;
+      line-height: 1.8;
+      color: #ccc;
+      text-align: justify;
+    }
+
+    .intro a {
+      color: #000;
+      background: linear-gradient(90deg, #FFD700, #FFBF00);
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin: 20px 0;
+    }
+
+    .intro a:hover {
+      box-shadow: 0 0 25px #FFD700;
+    }
+
+    /* Movie cards */
+    .movies {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .movie {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+      padding: 25px;
+      transition: .4s;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .movie:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+    }
+
+    .movie img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .movie h2 {
+      color: #FFD700;
+      text-shadow: 0 0 10px #FFBF00;
+    }
+
+    .movie p {
+      color: #ccc;
+      margin-top: 10px;
+    }
+
+    .movie button {
+      margin-top: 15px;
+      background: #FFD700;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 25px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .movie button:hover {
+      background: #FFBF00;
+      box-shadow: 0 0 15px #FFD700;
+    }
+
+    /* Coming Soon Flicker Text */
+    .coming-soon-title {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .coming-soon-title .neon {
+      animation: flicker 3s infinite;
+      font-size: 6vw;
+    }
+
+    /* Coming soon scroll */
+    @keyframes scrollUp {
+      0% {
+        transform: translateY(100%);
+      }
+
+      100% {
+        transform: translateY(-100%);
+      }
+    }
+
+    .coming-soon {
+      overflow: hidden;
+      height: 420px;
+      margin-top: 40px;
+      position: relative;
+    }
+
+    .scroll-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: scrollUp 25s linear infinite;
+    }
+
+    .scroll-container img {
+      width: 90%;
+      max-width: 400px;
+      border-radius: 15px;
+      margin: 20px 0;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    /* Modal trailer */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .modal iframe {
+      width: 90%;
+      max-width: 800px;
+      height: 60vh;
+      border: none;
+      border-radius: 10px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      font-size: 2rem;
+      color: #FFD700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 80px;
+      color: #777;
+      font-size: .9rem;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="neon">FLICK®</div>
+    <button id="enterBtn">Enter FLICK®</button>
+  </section>
+
+  <!-- MAIN SITE -->
+  <main>
+    <section class="hero">
+      <h1>FLICK®</h1>
+      <p>Don’t Just Watch it, Flick it.</p>
+    </section>
+
+    <section class="intro">
+      <p><strong>FLICK®</strong> FLICK® is an experimental African storytelling universe — born from a passion to merge art, culture, and artificial intelligence. It is a combination of those stories we only used to hear but now visualised along with entertaining visuals characters and storylines. It was created to inspire a new era of sci-fi, fiction, horror, and cinematic worlds, told through diverse animation styles, languages, and voices from across Africa. Every scene is a fusion of imagination and innovation — turning African dreams, myths, and futuristic ideas into breathtaking, entertaining visual experiences.</p>
+
+      <a href="https://youtube.com/@kezithelastcreator?si=A8pDkjOAWUfaz2IE" target="_blank">Subscribe on YouTube</a>
+
+      <p>WHAT ARE FLICKS® ?</p>
+      <p>Welcome to FLICK® — a world where imagination never ends and reality no longer exists. Each short film, between one and three minutes, pulls you into a dramatic blend of cinematic visuals and immersive sound.
+
+        Every episode tells a new story — mythical, romantic, horrifying, or beautifully strange — crafted to spark emotion and curiosity.
+
+        In FLICK®, nothing is ordinary — every frame flickers between dreams and distortion.
+
+        This is not real life.
+
+        Real life died in FLICK®.</p>
+    </section>
+
+    <section class="movies">
+      <div class="movie">
+        <img src="https://i.imgur.com/D52jiod.jpeg" alt="KALAKUTA 1 poster">
+        <h2>KALAKUTA 1</h2>
+        <p>Step into an alternate world where Nigeria is plagued by bad governance and greedy,selfish leaders. This causes a man to rise against this injustice but he soon comes to realize the cost of freedom.</p>
+        <button onclick="openTrailer('https://www.youtube.com/embed/2q5Hmn6KlBU?autoplay=1')">Watch Trailer</button>
+      </div>
+
+      <div class="movie">
+        <img src="https://i.imgur.com/M1wqNWT.png" alt="Rise of Kalakuta poster">
+        <h2>RISE OF KALAKUTA</h2>
+        <p>The fight for freedom continues as KUTI is now faces with tragedy and loss, he must rise up even in this setback and once again embark on his journey to free the people of NIGERIA and KALAKUTA.</p>
+        <button onclick="openTrailer('https://www.youtube.com/embed/5qffHynS1as?autoplay=1')">Watch Trailer</button>
+      </div>
+    </section>
+
+    <!-- Coming Soon Flicker Text -->
+    <section class="coming-soon-title">
+      <h2 class="neon">COMING SOON TO FLICK®</h2>
+    </section>
+
+    <section class="coming-soon">
+      <div class="scroll-container">
+        <img src="https://i.imgur.com/1UsokT4.jpeg" alt="OJUJU">
+        <img src="https://i.imgur.com/Pur06fN.jpeg" alt="Madam Cash">
+        <img src="https://i.imgur.com/jqCzHMm.jpeg" alt="LAGBAJA">
+        <img src="https://i.imgur.com/Ap6CYaN.jpeg" alt="VENGANCE OF ABIYOYO">
+      </div>
+    </section>
+
+    <footer>© 2025 FLICK® | Designed by Kezi The Last Creator</footer>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="trailerModal">
+    <span class="close" onclick="closeTrailer()">×</span>
+    <iframe id="trailerFrame" allowfullscreen></iframe>
+  </div>
+
+  <!-- Ambient sound -->
+  <audio id="bgAudio" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/02/28/audio_3f2cfe2b7e.mp3?filename=neon-light-hum-142426.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const enterBtn = document.getElementById('enterBtn');
+    const main = document.querySelector('main');
+    const audio = document.getElementById('bgAudio');
+
+    enterBtn.addEventListener('click', () => {
+      audio.volume = 0.25;
+      audio.play().catch(() => { });
+      intro.style.opacity = '0';
+      setTimeout(() => intro.style.display = 'none', 1500);
+      main.style.opacity = '1';
+    });
+
+    function openTrailer(link) {
+      const modal = document.getElementById('trailerModal');
+      const frame = document.getElementById('trailerFrame');
+      frame.src = link;
+      modal.classList.add('active');
+    }
+
+    function closeTrailer() {
+      const modal = document.getElementById('trailerModal');
+      const frame = document.getElementById('trailerFrame');
+      frame.src = '';
+      modal.classList.remove('active');
+    }
+  </script>
+
+</body>
+  </html>
